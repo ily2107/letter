@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story</title>
+
+<style>
+:root {
+    --bg-1: #07070b;
+    --bg-2: #16111f;
+    --card: rgba(18, 18, 26, 0.72);
+    --text: #fff8ef;
+    --muted: rgba(255, 248, 239, 0.62);
+    --accent: #f6b6c8;
+    --accent-2: #ffd7a8;
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Helvetica Neue", sans-serif;
+    background:
+        radial-gradient(circle at 18% 12%, rgba(246, 182, 200, 0.22), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(255, 215, 168, 0.18), transparent 30%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 58%, #080810);
+    padding: 56px 18px 120px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
+}
+
+.container {
+    width: min(920px, 100%);
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    position: relative;
+}
+
+.container::before {
+    content: "Dear you";
+    position: absolute;
+    top: -18px;
+    left: 34px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #2b1b22;
+    font: 700 13px/1 Arial, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 12px 28px rgba(246, 182, 200, 0.18);
+}
+
+#text {
+    font-size: clamp(22px, 3.1vw, 34px);
+    line-height: 1.72;
+    letter-spacing: 0.01em;
+    white-space: pre-wrap;
+    text-wrap: pretty;
+}
+
+.line {
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.55s ease forwards;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.05);
+}
+
+.line.active::after {
+    content: "";
+    display: inline-block;
+    width: 0.08em;
+    height: 1em;
+    margin-left: 4px;
+    vertical-align: -0.12em;
+    background: var(--accent);
+    animation: cursorBlink 0.85s steps(1) infinite;
+}
+
+#continue {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    width: min(440px, calc(100% - 36px));
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-align: center;
+    color: var(--text);
+    font: 600 15px/1.2 Arial, sans-serif;
+    letter-spacing: 0.02em;
+    background: rgba(14, 14, 22, 0.72);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(12px);
+    animation: breathe 1.8s ease-in-out infinite;
+    cursor: default;
+    user-select: none;
+}
+
+#progress {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    color: var(--muted);
+    font: 600 13px/1 Arial, sans-serif;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(14, 14, 22, 0.52);
+    backdrop-filter: blur(10px);
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        opacity: 0.72;
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-3px);
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding-top: 42px;
+    }
+
+    .container {
+        border-radius: 22px;
+        padding: 30px 22px;
+    }
+
+    .container::before {
+        left: 22px;
+    }
+
+    .line {
+        margin-bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .line {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    #continue,
+    .line.active::after {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress">1 / 1</div>
+
+<div class="container">
+    <div id="text"></div>
+</div>
+
+<div id="continue">
+    Click để đọc tiếp
+</div>
+
+<script>
+const lines = [
+    "Anh biết mình không nói được với em nên anh xin phép trải lòng chút ở đây nha.",
+    "Anh không bao giờ gian dối em, từng lời này đều là cảm xúc thật anh viết ra để vơi lòng mình thôi không có ý định mang tiêu cực gì tới bạn nhỏ hết.",
+    "Hm hmm bắt đầu từ đâu ta.",
+    "Sau đợt 8/3 ấy anh đã dặn lòng được là lo cho tương lai đi umm kiểu đã biết rồi.",
+    "Sau đấy em vào cái anh anhh thấy lúc đó tụi mình chuyện trò vui quá, cũng có thể là có mỗi anh vui, nhưng thật lòng là anh lại quên đi mất những lời em nói dặn đi dặn lại là em có tương lai của em nữa nên anh phải cố thôi.",
+    "Không phải là anh không cố đâu chỉ là lúc đó anh cứ ngỡ, kiểu đời như mơ ấy mình cố xongg có bạn nhỏ lúc nào cũng bên mình mỗi lúc mệt cái nghe bạn nhỏ tâm sự thề anh vui vaiz lìn.",
+    "Chỉ là anhh quên chuẩn bị tâm lí.",
+    "Dạo này em nhiều việc nghiên cứu khoa học, gym dạy rồi còn học trên trường áp lực nhiều phía còn cả gia đình nữa, anh biết em mệt chứ anhh cũng khong khờ quá đâu.",
+    "Phải nói thiệt lòng mình là, dạo này anh thấy em khác lắm cứ như quay về lúc em nói ngột ngạt khi còn bên anh mà anh cảm giác còn tệ hơn thế nữa.",
+    "Nhiều lúc chỉ là vài câu đơn giản thôi mà anh chạnh lòng lắm em ạ nghe bạn em nhắc về 1 cái chuyện vui, chuyện buồn nào đấy của em mà anh phải hỏi xong nhỏ mới nhớ ra ủa em chưa kể anh hả.",
+    "Nghe bình thường ha chắc anh mát quá roi nhưng mà câu đó nhói kinh em ạ..",
+    "Như đợt em nói ấy, thà chia sẻ với bạn còn hơn với anh.",
+    "Em biết gì khom tèn ten đã gần ngót nghét 2 tuần kể từ ngày em nói nhớ anh, đó là em cũng nhớ anh thui ấy.",
+    "Dạo này anh không ổn anh biết mà anh biết anh cần yêu bản thân mình hơn nhưng mà anh yêu em nhiều hơn mình từ lâu rồi biết làm sao được.",
+    "Anh chỉ là cảm nhận chủ quan của mình nhưng mà chắc là cảm xúc, hình tượng lúc đầu của em về anh tan hết rui em nhỉ.",
+    "Lần này anh thắng em về độ bền roi nhé hehe ><",
+    "Nếu mà nhỏ có thích ai thì nói anh nha nhỏ biết đó giờ anh thích lời thật lòng hơn lời nói dối ngọt ngào mà ><",
+    "Nhiều lúc mệt, mệt thiệt ấy biết là em bận nhắn em chỉ để em trả lời lại dăm ba câu cho anh níu lại trên ghế mà cố tiếp thôi.",
+    "Nhưng mà càng ngày anh không biết anh có nên nhắn gì không nữa.",
+    "Không nhắn thì nhớ em nhắn thì tới khi cầm điện thoại trông tin nhắn em thì thấy em online rồi lại off còn tin nhắn anh thì cứ nằm ở đó.",
+    "Thề hôm học cấu trúc rời rạc hôm ngồi bàn đầu anh đi vệ sinh để tạt nước vào mặt tí nx thì cry em ạ=))",
+    "Lúc đấy anh có chút ganh tị nhìnn bé Đức học mệt nhắn than với bồ anh ganh tị vãi tại anh biết em còn mệt hơn anh nên làm sao anh dám nhắn.",
+    "Và hơn hết, tình mình giờ nó cứ như đường truyền ấy, băng thông của nó đã yếu lắm rồi, anh biết nó không chứa nỗi lời than vãn nữa.",
+    "Anh viết những dòng này không mong nàng suy nghĩ chỉ là bộc bạch 1 chút, anh giữ nữa anh không học vào nỗi cho anh ích kỉ chút nhaa ><",
+    "Anh chưa bao giờ trách em cũng chưa bao giờ có suy nghĩ đó, nếu có thì chỉ trách anh tâm lí quá yếu mà vẽ kì vọng quá nhiều thôi.",
+    "Anh hay nghe người ta nói, em cũng hay nói anh, yêu phải giữ lại phần mình mà anh thấy chắc do tính anh.",
+    "Giữ lại phần mình anh không thể em ạ yêu cái là anh phân rạch ròi với lợi dụng lắm em biết anh hay suy tính mà.",
+    "Anh yêu em chỉ muốn nói là anh rất thương em và sẽ thương em đến khi nào, một khi nào đó anh không còn có quyền đó nữa chắc vậy ><",
+    "Chắc anh sẽ vẫn vậy vẫn ở lại đây chờ, coi như là được đồng hành cùng em thêm có điều chắc lần này sẽ khác anh không ép em đâu chỉ mong em nhớ em luôn có thể tâm sự với anh chờ tới khi em có thể thoải mái hơn khi ở cạnh anh hay.. nếu mà một lúc nào đó em có cảm xúc với một ai khác thì nhớ phải nói với anh nha..",
+    "Anh anhh đã đang và sẽ rất cố gắng để có thể lo cho em như lời mà anh đã nói.",
+    "Có thể đọc xong tới đây em sẽ nghĩ thằng già khó tính này lại bốc phét.",
+    "Nhưng mà lần này anh nói thiệt không bước nữa đâu, đau lắm rồi chẳng thà mình thấy được điểm cuối.",
+    "Cái cảm giác mà anh cứ ngỡ anh có thể nỗ lực khi có em cạnh bên chuyện trò xong đột nhiên đoạn đường kéo ra dài vun vút, anh hoang mang lắm chứ em, anh anhh không biết mình đã làm sai chỗ nào mà mọi thứ nó đến đột ngột như vậy nữa.",
+    "Anh càng bước càng cảm thấy nó càng thừa càng bước em càng lui, đau, đau lắm ấy...",
+    "Từng lời nói đều là sự thật anh biết em cũng mệt, vì lời nói ra vào của gia đình vì bài vở, đi dạy, vì nghiên cứu khoa học.. anh cũng mệt vì anh không thể chuyện trò cùng em như trước nữa.",
+    "Vì anh cảm giác được em thấy tin nhắn của anh em cũng mệt, càng mệt hơn.🥲🥲",
+    "Mệt vì phải rep sao cho anh không overthinking rồi lại sồ sồ lên càng khó thêm.",
+    "Mệt chứ anh biết bạn nhỏ của anh mệt lắm.",
+    "Nhưng mà em biết hong thật ra anh cũng mệt nữa em thông cảm cho anh nha, bạn nhỏ đừng ghét anh nha.",
+    "Dạo này đống tiêu cực này nó bị đào lại trong anh lâu roi anh không còn tâm sự được với Mẹ nữa rồi, em thì anh cũng không đủ can đảm tỏ bày.",
+    "Nhiều hôm anh mệt lắm đuối anh tức anh tức bản thân mình ghê gớm.",
+    "Nhớ lại cái hồi mà Mẹ anh khổ Mẹ giận anh Mẹ hay nói là hồi đó mà tao không bị thằng cha mày hãm, không có mày giờ tao yên thân tao rồi đâu có bị mày bó buộc chứ, đâu có khổ như vầy.",
+    "Rồi cái hôm mà em nói em khóc, em khóc thấy thương lắm em nói từ cái lúc mà quen anh tới giờ á em mất đi nhiều mối quan hệ lắm anh thề lúc đó anh khó xử ghê.",
+    "Vừa mừng vì em chịu chia sẻ với anh và đau em anh bị ám ảnh với câu đó đau chứ tự nhiên mình nghĩ mình sinh ra trên đời không giúp ích được cho ai thì thôi đi lại còn thành xiềng xích chính mấy cái người mà mình yêu nhất.",
+    "Ôi chu choa nó đớn..",
+    "yeah hết rùi bạn nhỏ nếu mà lỡ đọc tới đây thì thật lòng anh cảm ơn bạn nhỏ nhiều lắm vì đã nhẫn nại nghe anh than vãn đến thế nhaa, anh xin lỗi nha lần này anh ích kỉ anh nghĩ cho mình nha anh không giữ được nữa coi như anh minh bạch suy nghĩ anh trải hết lòng ra với em chỉ mong bạn nhỏ đừng ghét anh thôi.",
+    "Anh viết đống này không phải mang tiêu cực cho em, cũng không phải kể khổ mong em thương hại, anh chỉ muốn kiếm 1 nơi để tâm sự thôi em.",
+    "Bạn nhỏ đọc xong thì vứt QR đi nhé.",
+    "ANH YÊU EM"
+];
+
+let index = 0;
+let typing = false;
+let currentInterval = null;
+let currentLine = null;
+let currentSentence = "";
+
+const text = document.getElementById("text");
+const continueText = document.getElementById("continue");
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+    progress.textContent = `${index + 1} / ${lines.length}`;
+}
+
+function scrollBottom() {
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+function finishCurrentLine() {
+    if (!typing || !currentLine) return;
+
+    clearInterval(currentInterval);
+    currentLine.textContent = currentSentence;
+    currentLine.classList.remove("active");
+    typing = false;
+
+    if (index >= lines.length - 1) {
+        continueText.style.display = "none";
+    }
+
+    scrollBottom();
+}
+
+function typeWriter(sentence) {
+    typing = true;
+    currentSentence = sentence;
+
+    const line = document.createElement("div");
+    line.classList.add("line", "active");
+    text.appendChild(line);
+    currentLine = line;
+
+    let i = 0;
+    currentInterval = setInterval(() => {
+        if (i < sentence.length) {
+            line.textContent += sentence.charAt(i);
+            i++;
+            scrollBottom();
+        } else {
+            clearInterval(currentInterval);
+            line.classList.remove("active");
+            typing = false;
+
+            if (index >= lines.length - 1) {
+                continueText.style.display = "none";
+            }
+        }
+    }, 38);
+}
+
+updateProgress();
+typeWriter(lines[index]);
+
+document.addEventListener("click", () => {
+    if (typing) {
+        finishCurrentLine();
+        return;
+    }
+
+    if (index < lines.length - 1) {
+        index++;
+        updateProgress();
+        typeWriter(lines[index]);
+    }
+});
+</script>
+
+</body>
+</html>
